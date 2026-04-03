@@ -1,0 +1,74 @@
+<li onclick="show('receipt')">📄 Generate Receipt</li>
+
+<div id="receipt" class="hidden">
+    <h2 class="section-title">Acknowledgement Receipt Generator</h2>
+    <div style="background:white; padding:25px; border-radius:15px; max-width:500px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <label>Applicant Name:</label>
+        <input type="text" id="recName" placeholder="Enter Name">
+        
+        <label>Service Type:</label>
+        <select id="recService" style="width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ddd;">
+            <option value="Income Certificate">Income Certificate</option>
+            <option value="Caste Certificate">Caste Certificate</option>
+            <option value="Resident Certificate">Resident Certificate</option>
+            <option value="Madhu Babu Pension">Madhu Babu Pension</option>
+            <option value="KALIA Yojana">KALIA Yojana</option>
+        </select>
+
+        <label>Application ID:</label>
+        <input type="text" id="recId" placeholder="Ex: OD/2026/12345">
+        
+        <button class="btn" onclick="generatePrint()">GENERATE & PRINT RECEIPT</button>
+    </div>
+</div>
+
+<div id="printArea" style="display:none; font-family:serif; padding:40px; border:2px solid #000; width:600px;">
+    <div style="text-align:center;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Seal_of_Odisha.png" width="60">
+        <h2 style="margin:5px;">GOVERNMENT OF ODISHA</h2>
+        <h4 style="margin:0;">ACKNOWLEDGEMENT RECEIPT</h4>
+    </div>
+    <hr>
+    <div style="margin-top:30px; line-height:2;">
+        <p><b>Date:</b> <span id="pDate"></span></p>
+        <p><b>Application ID:</b> <span id="pId"></span></p>
+        <p><b>Applicant Name:</b> <span id="pName"></span></p>
+        <p><b>Service Applied:</b> <span id="pService"></span></p>
+        <p><b>Status:</b> Submitted Successfully</p>
+    </div>
+    <div style="margin-top:50px; text-align:right;">
+        <p>___________________<br>Authorized Signature</p>
+    </div>
+    <p style="font-size:10px; color:gray; text-align:center; margin-top:30px;">This is a computer-generated receipt from Odisha Seva Admin Panel.</p>
+</div>
+
+<script>
+    // Receipt Generator Logic
+    function generatePrint() {
+        // Data Get Karo
+        let name = document.getElementById('recName').value;
+        let service = document.getElementById('recService').value;
+        let id = document.getElementById('recId').value;
+        let date = new Date().toLocaleDateString();
+
+        if(name == "" || id == "") {
+            alert("Please enter Name and Application ID");
+            return;
+        }
+
+        // Print Area mein Data Set Karo
+        document.getElementById('pName').innerText = name;
+        document.getElementById('pService').innerText = service;
+        document.getElementById('pId').innerText = id;
+        document.getElementById('pDate').innerText = date;
+
+        // Print Window Open Karo
+        let printContent = document.getElementById('printArea').innerHTML;
+        let originalContent = document.body.innerHTML;
+        
+        document.body.innerHTML = printContent;
+        window.print();
+        document.body.innerHTML = originalContent;
+        location.reload(); // Wapas dashboard par aane ke liye
+    }
+</script>
